@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dinesh | Photo & Video Edits</title>
+  <style>
+    :root {
+      --bg: #0a0a0c;
+      --card: #141418;
+      --text: #f4f4f6;
+      --muted: #9ca3af;
+      --accent: #3b82f6;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); line-height: 1.6; }
+
+    /* Cover / Hero Section with Your Background */
+    .hero {
+      position: relative;
+      height: 85vh;
+      min-height: 500px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px;
+      /* Put your photo at images/cover.jpg */
+      background: linear-gradient(to bottom, rgba(10,10,12,0.45), rgba(10,10,12,0.95)),
+                  url('images/cover.jpg') center/cover no-repeat;
+    }
+
+    .hero-content { max-width: 700px; z-index: 2; }
+    .hero h1 { font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 800; letter-spacing: -1px; margin-bottom: 12px; }
+    .hero p { font-size: 1.15rem; color: #d1d5db; margin-bottom: 28px; }
+    .hero-btn {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--text);
+      color: var(--bg);
+      font-weight: 600;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: transform 0.2s;
+    }
+    .hero-btn:hover { transform: scale(1.05); }
+
+    /* Filter Bar */
+    .container { max-width: 1200px; margin: 0 auto; padding: 60px 20px; }
+    .filters { display: flex; justify-content: center; gap: 12px; margin-bottom: 40px; flex-wrap: wrap; }
+    .filter-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid #27272a;
+      padding: 8px 20px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      background: var(--text);
+      color: var(--bg);
+      border-color: var(--text);
+    }
+
+    /* Gallery Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 28px;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid #222226;
+      transition: transform 0.25s;
+    }
+    .card:hover { transform: translateY(-4px); }
+
+    .card-info { padding: 18px 20px; }
+    .card-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .card-title { font-size: 1.15rem; margin-top: 4px; }
+
+    /* Before & After Slider */
+    .ba-container {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      user-select: none;
+    }
+    .ba-container img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .ba-after { clip-path: inset(0 0 0 50%); }
+    .ba-slider {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 3;
+    }
+    .ba-line {
+      position: absolute;
+      top: 0; bottom: 0; left: 50%;
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.8);
+      pointer-events: none;
+      z-index: 2;
+    }
+    .ba-badge {
+      position: absolute;
+      bottom: 12px;
+      padding: 4px 10px;
+      background: rgba(0,0,0,0.65);
+      font-size: 0.75rem;
+      border-radius: 6px;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .badge-before { left: 12px; }
+    .badge-after { right: 12px; }
+
+    /* Single Photo & Video Embeds */
+    .single-media { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+    .video-wrap { position: relative; width: 100%; aspect-ratio: 16 / 9; background: #000; }
+    .video-wrap iframe, .video-wrap video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+    footer { text-align: center; padding: 40px 20px; color: var(--muted); border-top: 1px solid #1f1f23; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO COVER SECTION -->
+  <header class="hero">
+    <div class="hero-content">
+      <h1>Dinesh Edits</h1>
+      <p>Visual Storytelling • Color Grading • Photo Retouching • Motion</p>
+      <a href="#work" class="hero-btn">Explore My Work</a>
+    </div>
+  </header>
+
+  <!-- PORTFOLIO GALLERY -->
+  <main class="container" id="work">
+    <div class="filters">
+      <button class="filter-btn active" onclick="filterEdits('all', this)">All Work</button>
+      <button class="filter-btn" onclick="filterEdits('photo', this)">Photo Edits</button>
+      <button class="filter-btn" onclick="filterEdits('video', this)">Video Edits</button>
+    </div>
+
+    <div class="grid" id="gallery"></div>
+  </main>
+
+  <footer>
+    <p>© 2026 Dinesh • Crafted to showcase visual edits</p>
+  </footer>
+
+  <!-- Load your uploads list -->
+  <script src="edits.js"></script>
+  <script>
+    const gallery = document.getElementById('gallery');
+
+    function renderGallery(filter = 'all') {
+      gallery.innerHTML = '';
+      const filtered = filter === 'all' ? myEdits : myEdits.filter(item => item.type === filter);
+
+      filtered.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+
+        let mediaHTML = '';
+        if (item.type === 'photo' && item.before) {
+          mediaHTML = `
+            <div class="ba-container">
+              <img src="${item.before}" alt="Before">
+              <img src="${item.after}" alt="After" class="ba-after">
+              <div class="ba-line"></div>
+              <span class="ba-badge badge-before">Before</span>
+              <span class="ba-badge badge-after">After</span>
+              <input type="range" min="0" max="100" value="50" class="ba-slider" oninput="slideCompare(this)">
+            </div>`;
+        } else if (item.type === 'photo') {
+          mediaHTML = `<img src="${item.after}" alt="${item.title}" class="single-media">`;
+        } else if (item.type === 'video') {
+          // Supports YouTube embed links or local MP4 files
+          mediaHTML = item.videoUrl.includes('youtube.com') || item.videoUrl.includes('youtu.be')
+            ? `<div class="video-wrap"><iframe src="${item.videoUrl}" allowfullscreen></iframe></div>`
+            : `<div class="video-wrap"><video src="${item.videoUrl}" controls></video></div>`;
+        }
+
+        card.innerHTML = `
+          ${mediaHTML}
+          <div class="card-info">
+            <div class="card-tag">${item.category}</div>
+            <h3 class="card-title">${item.title}</h3>
+          </div>
+        `;
+        gallery.appendChild(card);
+      });
+    }
+
+    function slideCompare(slider) {
+      const container = slider.parentElement;
+      const afterImg = container.querySelector('.ba-after');
+      const line = container.querySelector('.ba-line');
+      afterImg.style.clipPath = `inset(0 0 0 ${slider.value}%)`;
+      line.style.left = `${slider.value}%`;
+    }
+
+    function filterEdits(type, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderGallery(type);
+    }
+
+    renderGallery();
+  </script>
+</body>
+</html>
